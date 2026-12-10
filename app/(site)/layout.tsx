@@ -1,12 +1,14 @@
+import Link from "next/dist/client/link";
+
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex bg-gray-50 text-gray-800">
       {/* MENU GAUCHE */}
       <aside className="w-60 bg-white border-r p-6 flex flex-col gap-5 font-bold text-orange-500">
-        <div> MON COURS</div>
+         <Link href="/Lesson">MON COURS</Link>
         <div> MON CLASSEMENT</div>
-        <div> QUIZZ</div>
-        <div> MON COMPTE</div>
+        <Link href="/Quizz">QUIZZ</Link>
+        <Link href="/Account">MON COMPTE</Link>
       </aside>
 
       {/* ZONE CENTRALE (où s'affiche la page d'accueil) */}

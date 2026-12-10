@@ -1,6 +1,9 @@
+import Link from "next/link";
+
 export default function HomePage() {
   const niveaux = [1, 2, 3, 4];
   const niveauActuel = 1;
+
 
   return (
     <div className="flex flex-col-reverse gap-6 items-center">
