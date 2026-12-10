@@ -5,7 +5,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <aside className="w-60 bg-white border-r p-6 flex flex-col gap-5 font-bold text-orange-500">
         <div> MON COURS</div>
         <div> MON CLASSEMENT</div>
-        <div> VIDÉOS</div>
         <div> QUIZZ</div>
         <div> MON COMPTE</div>
       </aside>
