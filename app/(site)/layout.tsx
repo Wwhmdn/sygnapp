@@ -7,8 +7,10 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <aside className="w-60 bg-white border-r p-6 flex flex-col gap-5 font-bold text-orange-500">
          <Link href="/Lesson">MON COURS</Link>
         <div> MON CLASSEMENT</div>
+        <Link href="/">ACCUEIL</Link>
         <Link href="/Quizz">QUIZZ</Link>
         <Link href="/Account">MON COMPTE</Link>
+        
       </aside>
 
       {/* ZONE CENTRALE (où s'affiche la page d'accueil) */}
