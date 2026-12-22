@@ -11,6 +11,7 @@ datasource db {
 }
 
 // Un mot à apprendre : le mot à gauche, la vidéo du signe à droite.
+
 model Cours {
   id        Int      @id @default(autoincrement())
   slug      String   @unique // /Lesson/bonjour : deux cours ne partagent pas une URL
@@ -21,7 +22,8 @@ model Cours {
   createdAt DateTime @default(now())
   reviews   Review[] // côté « plusieurs » de la relation
 
-  @@index([niveau, ordre]) // la liste des cours est triée par niveau puis ordre
+  // la liste des cours est triée par niveau puis ordre
+  @@index([niveau, ordre])
 }
 
 model Review {
@@ -32,4 +34,68 @@ model Review {
   createdAt DateTime @default(now())
   coursId   Int
   cours     Cours    @relation(fields: [coursId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  role          String?   @default("USER")
+  sessions      Session[]
+  accounts      Account[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
 }
