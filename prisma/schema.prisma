@@ -11,3 +11,16 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+// Un mot à apprendre : le mot à gauche, la vidéo du signe à droite.
+model Cours {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique // /Lesson/bonjour : deux cours ne partagent pas une URL
+  mot       String
+  niveau    Int // simple entier (pas de table niveau), comme dans le schéma du groupe
+  ordre     Int // position du mot dans son niveau
+  videoUrl  String // /videos/bonjour.mp4 (dans public/) ou une URL complète
+  createdAt DateTime @default(now())
+
+  @@index([niveau, ordre]) // la liste des cours est triée par niveau puis ordre
+}

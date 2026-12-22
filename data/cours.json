@@ -1,0 +1,10 @@
+[
+  { "slug": "equilibre", "mot": "Equilibre", "niveau": 1, "ordre": 1, "videoUrl": "https://raw.githubusercontent.com/parlr/lsf-data/master/videos/education-nationale/equilibre.webm" },
+  { "slug": "accord", "mot": "Accord", "niveau": 1, "ordre": 2, "videoUrl": "https://raw.githubusercontent.com/parlr/lsf-data/master/videos/education-nationale/accord.webm" },
+  { "slug": "exemple", "mot": "exemple", "niveau": 1, "ordre": 3, "videoUrl": "https://raw.githubusercontent.com/parlr/lsf-data/master/videos/education-nationale/exemple.webm" },
+  { "slug": "non", "mot": "Non", "niveau": 1, "ordre": 4, "videoUrl": "https://raw.githubusercontent.com/parlr/lsf-data/master/videos/education-nationale/non.webm" },
+  { "slug": "au-revoir", "mot": "Au revoir", "niveau": 2, "ordre": 1, "videoUrl": "https://raw.githubusercontent.com/parlr/lsf-data/master/videos/education-nationale/au-revoir.webm" },
+  { "slug": "famille", "mot": "Famille", "niveau": 2, "ordre": 2, "videoUrl": "https://raw.githubusercontent.com/parlr/lsf-data/master/videos/education-nationale/famille.webm" },
+  { "slug": "ami", "mot": "Ami", "niveau": 2, "ordre": 3, "videoUrl": "https://raw.githubusercontent.com/parlr/lsf-data/master/videos/education-nationale/ami.webm" },
+  { "slug": "microbe", "mot": "Microbe", "niveau": 2, "ordre": 4, "videoUrl": "https://raw.githubusercontent.com/parlr/lsf-data/master/videos/education-nationale/microbe.webm" }
+]
