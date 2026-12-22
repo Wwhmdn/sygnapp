@@ -1,8 +1,6 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../app/generated/prisma"
@@ -21,6 +19,17 @@ model Cours {
   ordre     Int // position du mot dans son niveau
   videoUrl  String // /videos/bonjour.mp4 (dans public/) ou une URL complète
   createdAt DateTime @default(now())
+  reviews   Review[] // côté « plusieurs » de la relation
 
   @@index([niveau, ordre]) // la liste des cours est triée par niveau puis ordre
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  author    String
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+  coursId   Int
+  cours     Cours    @relation(fields: [coursId], references: [id], onDelete: Cascade)
 }

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCoursBySlug } from "@/lib/data";
+import { ReviewForm } from "./ReviewForm";
+import { Reviews } from "./Reviews";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -47,6 +49,13 @@ export default async function LessonSlugPage({ params }: Props) {
           Votre navigateur ne sait pas lire cette vidéo.
         </video>
       </div>
+
+      <section id="avis" className="space-y-3">
+        <h2 className="text-2xl font-semibold">Avis</h2>
+        {/* S4, exos 1 et 2 : formulaire branché sur une Server Action */}
+        <ReviewForm slug={cours.slug} />
+        <Reviews reviews={cours.reviews} />
+      </section>
     </article>
   );
 }

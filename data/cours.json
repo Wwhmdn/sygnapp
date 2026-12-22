@@ -1,6 +1,6 @@
 [
-  { "slug": "dijon", "mot": "Dijon", "niveau": 1, "ordre": 1, "videoUrl": "https://raw.githubusercontent.com/parlr/lsf-data/master/videos/education-nationale/dijon.webm" },
-  { "slug": "france", "mot": "France", "niveau": 1, "ordre": 2, "videoUrl": "https://raw.githubusercontent.com/parlr/lsf-data/master/videos/education-nationale/france.webm" },
+  { "slug": "dijon", "mot": "Dijon", "niveau": 1, "ordre": 1, "videoUrl": "https://raw.githubusercontent.com/parlr/lsf-data/master/videos/education-nationale/Dijon.webm" },
+  { "slug": "france", "mot": "France", "niveau": 1, "ordre": 2, "videoUrl": "https://raw.githubusercontent.com/parlr/lsf-data/master/videos/education-nationale/France.webm" },
   { "slug": "bonjour", "mot": "Bonjour", "niveau": 1, "ordre": 3, "videoUrl": "https://raw.githubusercontent.com/parlr/lsf-data/master/videos/jauvert/bonjour.webm" },
   { "slug": "bonsoir", "mot": "Bonsoir", "niveau": 1, "ordre": 4, "videoUrl": "https://raw.githubusercontent.com/parlr/lsf-data/master/videos/jauvert/bonsoir.webm" },
   { "slug": "equilibre", "mot": "Equilibre", "niveau": 2, "ordre": 1, "videoUrl": "https://raw.githubusercontent.com/parlr/lsf-data/master/videos/education-nationale/equilibre.webm" },

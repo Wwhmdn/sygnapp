@@ -11,6 +11,6 @@ export async function getCours() {
 // Un cours à partir de son slug (/Lesson/[slug]). null si le slug est inconnu. 
 export async function getCoursBySlug(slug: string) {
   return db.cours.findUnique({
-    where: { slug }, // findUnique : uniquement sur un champ @unique ou @id
-  });
+    where: { slug },
+    include: {reviews: {orderBy: { createdAt: "desc" },},},});
 }
