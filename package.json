@@ -4,10 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "biome check",
-    "format": "biome format --write"
+    "postinstall": "prisma generate",
+    "build": "prisma migrate deploy && next build",
+    "start": "next start"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
