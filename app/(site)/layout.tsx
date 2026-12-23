@@ -11,7 +11,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <div> MON CLASSEMENT</div>
         <Link href="/">ACCUEIL</Link>
         <Link href="/Quizz">QUIZZ</Link>
-        <Link href="/Account">MON COMPTE</Link>
         <Suspense fallback={null}>
           <UserMenu />
         </Suspense>

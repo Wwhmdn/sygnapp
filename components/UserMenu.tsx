@@ -4,11 +4,15 @@ import { SignOutButton } from '@/components/SignOutButton';
 
 export async function UserMenu() {
   const session = await getSession();
-  if (!session) return <Link href="/LogIn">Se connecter</Link>;
+
+  if (!session) return <Link href="/Account">SE CONNECTER</Link>;
+
   return (
-    <p>
-      Bonjour {session.user.name} <SignOutButton />
-    </p>
+    <>
+      <Link href="/Account">MON COMPTE</Link>
+      <p>
+        Bonjour {session.user.name} <SignOutButton />
+      </p>
+    </>
   );
 }
-// dans le layout : <Suspense fallback={null}><UserMenu /></Suspense>
