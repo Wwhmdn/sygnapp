@@ -5,6 +5,10 @@ import { db } from '@/lib/db';
 
 export const auth = betterAuth({
   database: prismaAdapter(db, { provider: 'postgresql' }),
+  trustedOrigins: [
+    'http://localhost:3000',
+    'https://sygnapp.vercel.app',
+  ],
   emailAndPassword: { enabled: true }, // mot de passe : 8 caractères minimum par défaut
   user: {
     additionalFields: {
