@@ -9,7 +9,7 @@ import { getSession } from "@/lib/session";
 export type ReviewState = {
   errors?: Partial<Record<"rating" | "comment", string[]>>;
   values?: { rating: string; comment: string };
-  message?: string;
+  message?: string; // erreur qui ne concerne aucun champ
   ok?: boolean;
 };
 
@@ -36,13 +36,14 @@ export async function addReview(
     return { errors: z.flattenError(result.error).fieldErrors, values };
   }
 
-  const cours = await db.cours.findUnique({ where: { slug }, select: { id: true } });
+  const cours =
+    typeof slug === "string"
+      ? await db.cours.findUnique({ where: { slug }, select: { id: true } })
+      : null;
   if (!cours) return { message: "Cours introuvable.", values };
 
-  await db.review.create({
-    data: { ...result.data, coursId: cours.id, userId: session.user.id },
-  });
-  revalidatePath(`/Lesson/${slug}`);
+  await db.review.create({ data: { ...result.data, coursId: cours.id, userId: session.user.id } });
+  revalidatePath(`/Lesson/${slug}`); // la fiche du cours à jour revient avec la réponse
   return { ok: true };
 }
 

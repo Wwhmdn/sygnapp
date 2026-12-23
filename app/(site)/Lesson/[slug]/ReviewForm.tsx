@@ -24,28 +24,6 @@ export function ReviewForm({ slug }: { slug: string }) {
       </h3>
 
       <div className="space-y-1.5">
-        <label htmlFor="author" className="block text-sm font-semibold text-neutral-700">
-          Pseudo
-        </label>
-        <input
-          id="author"
-          name="author"
-          required
-          minLength={2}
-          maxLength={30}
-          defaultValue={state.values?.author}
-          aria-invalid={errors.author ? true : undefined}
-          aria-describedby={describedBy("author")}
-          className="w-full rounded-xl border border-orange-200 bg-orange-50/40 px-3.5 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-orange-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20"
-        />
-        {errors.author && (
-          <p id="author-error" className="text-sm text-red-600">
-            {errors.author[0]}
-          </p>
-        )}
-      </div>
-
-      <div className="space-y-1.5">
         <label htmlFor="rating" className="block text-sm font-semibold text-neutral-700">
           Note (1 à 5)
         </label>

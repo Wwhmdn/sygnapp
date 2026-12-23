@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCoursBySlug } from "@/lib/data";
-import { ReviewForm } from "./ReviewForm";
-import { Reviews } from "./Reviews";
+import { Suspense } from "react";
+import { ReviewSection } from "./ReviewSection";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -52,9 +52,9 @@ export default async function LessonSlugPage({ params }: Props) {
 
       <section id="avis" className="space-y-3">
         <h2 className="text-2xl font-semibold">Avis</h2>
-        {/* S4, exos 1 et 2 : formulaire branché sur une Server Action */}
-        <ReviewForm slug={cours.slug} />
-        <Reviews reviews={cours.reviews} />
+        <Suspense fallback={<p role="status">Chargement des avis…</p>}>
+          <ReviewSection slug={cours.slug} reviews={cours.reviews} />
+        </Suspense>
       </section>
     </article>
   );
