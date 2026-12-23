@@ -1,4 +1,6 @@
-import Link from "next/dist/client/link";
+import Link from "next/link";
+import { Suspense } from "react";
+import { UserMenu } from "@/components/UserMenu";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -10,6 +12,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <Link href="/">ACCUEIL</Link>
         <Link href="/Quizz">QUIZZ</Link>
         <Link href="/Account">MON COMPTE</Link>
+        <Suspense fallback={null}>
+          <UserMenu />
+        </Suspense>
         
       </aside>
 

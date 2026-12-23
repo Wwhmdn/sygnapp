@@ -12,5 +12,12 @@ export async function getCours() {
 export async function getCoursBySlug(slug: string) {
   return db.cours.findUnique({
     where: { slug },
-    include: {reviews: {orderBy: { createdAt: "desc" },},},});
+    include: {
+      reviews: {
+        orderBy: { createdAt: "desc" },
+        include: { user: { select: { name: true } } }, // jamais l'e-mail
+      },
+    },
+  });
 }
+

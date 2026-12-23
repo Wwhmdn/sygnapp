@@ -4,11 +4,6 @@ import { z } from "zod";
 // les attributs HTML (required, min, max, maxLength) se retirent dans les
 // DevTools, et la requête peut être rejouée en cURL (exo 3).
 export const reviewSchema = z.object({
-  author: z
-    .string({ error: "Le pseudo est obligatoire." })
-    .trim()
-    .min(2, { error: "Au moins 2 caractères." })
-    .max(30, { error: "30 caractères maximum." }),
   rating: z.coerce // FormData ne contient que du texte : on convertit en nombre
     .number({ error: "La note doit être un nombre." })
     .int({ error: "La note doit être un entier." })
@@ -22,3 +17,10 @@ export const reviewSchema = z.object({
 });
 
 export type ReviewInput = z.infer<typeof reviewSchema>; // le type TypeScript, gratuit
+export const coursSchema = z.object({
+  mot: z.string().trim().min(1, { error: "Le mot est obligatoire." }).max(60),
+  slug: z.string().trim().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, { error: "Slug : minuscules, chiffres et tirets." }),
+  niveau: z.coerce.number().int().min(1, { error: "Niveau : 1 minimum." }),
+  ordre: z.coerce.number().int().min(1, { error: "Ordre : 1 minimum." }),
+  videoUrl: z.string().trim().regex(/^(https:\/\/|\/(?!\/))\S+$/, { error: "URL en https:// ou chemin commençant par /." }),
+});

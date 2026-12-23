@@ -28,12 +28,13 @@ model Cours {
 
 model Review {
   id        Int      @id @default(autoincrement())
-  author    String
   rating    Int
   comment   String
   createdAt DateTime @default(now())
   coursId   Int
   cours     Cours    @relation(fields: [coursId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model User {
@@ -47,6 +48,7 @@ model User {
   role          String?   @default("USER")
   sessions      Session[]
   accounts      Account[]
+  reviews       Review[]
 
   @@unique([email])
   @@map("user")
