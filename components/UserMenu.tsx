@@ -10,6 +10,7 @@ export async function UserMenu() {
   return (
     <>
       <Link href="/Account">MON COMPTE</Link>
+      {session.user.role === 'ADMIN' && <Link href="/Admin">ADMIN</Link>}
       <p>
         Bonjour {session.user.name} <SignOutButton />
       </p>
