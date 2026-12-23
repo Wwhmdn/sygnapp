@@ -1,7 +1,7 @@
 export type Review = {
   id: number;
   coursId: number;
-  author: string;
+  userId: string;
   user: { name: string };
   // Note de 1 à 5. 
   rating: number;
